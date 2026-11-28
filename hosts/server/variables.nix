@@ -22,12 +22,12 @@
     proxy = {
       tunnelVlessWs = {
         enabled = false;
-        port = 32000;
+        port = 33000;
         token = "CLOUDFLARED_TOKEN";
       };
       hy2Turn = {
         enabled = false;
-        port = 31000;
+        port = 32000;
       };
       naive = {
         enabled = false;
