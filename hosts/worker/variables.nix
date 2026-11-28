@@ -1,6 +1,6 @@
 {
   timeZone = "Europe/Moscow";
-  
+
 
   disk = "/dev/vda";
 
@@ -16,7 +16,6 @@
   vkTurnProxy = {
     enabled = false;
 
-    connectAddr = "singbox-vk-turn.singbox.svc.cluster.local:4443";
     obfKey = "OBF_KEY";
   };
 
@@ -25,5 +24,13 @@
     domain = "DOMAIN_NAME";
   };
 
-  singbox.enabled = false;
+  singbox = {
+    enabled = false;
+    proxy = {
+      hy2Turn = { enabled = true; port = 4443; };
+      naive = { enabled = true; port = 31001; };
+      tuic = { enabled = false; port = 31003; };
+      anytls = { enabled = false; port = 31002; };
+    };
+  };
 }

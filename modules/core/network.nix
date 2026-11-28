@@ -13,7 +13,12 @@ in
           address = network.address; 
           prefixLength = network.prefixLength; 
         }
-      ];
+      ] ++ (if network ? egressAddress && network.egressAddress != network.address then [
+        {
+          address = network.egressAddress;
+          prefixLength = network.prefixLength;
+        }
+      ] else []);
       routes = [
         {
           address = "0.0.0.0";
@@ -21,7 +26,7 @@ in
           via = network.gateway;
           options = {
             onlink = "";
-            src = network.address;
+            src = network.egressAddress or network.address;
           };
         }
       ];

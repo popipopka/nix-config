@@ -21,7 +21,7 @@
               env = [
                 {
                   name = "CONNECT_ADDR";
-                  value = settings.vkTurnProxy.connectAddr;
+                  value = "singbox-vk-turn.singbox.svc.cluster.local:${toString settings.singbox.proxy.hy2Turn.port}";
                 }
                 {
                   name = "LISTEN_ADDR";

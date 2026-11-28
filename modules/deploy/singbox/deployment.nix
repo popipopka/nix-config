@@ -1,4 +1,4 @@
-{ settings, ... }:
+{ ... }:
 [
   {
     apiVersion = "apps/v1";
@@ -35,13 +35,14 @@
               args = [ ''
                 umask 077
                 jq --slurpfile users /secrets/users.json '
-                  .inbounds |= map(
+                  .inbounds |= map(if .type == "cloudflared" then . else
                     .tag as $tag
                     | $users[0][$tag] as $entries
                     | if ($entries | type) == "array" and ($entries | length) > 0
                       then .users = $entries
                       else error("Missing users for inbound: \($tag)")
                       end
+                    end
                   )
                 ' /base/config.json > /result/config.json
               '' ];
