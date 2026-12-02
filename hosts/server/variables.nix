@@ -51,14 +51,11 @@
     organizationId = "ORG_ID";
   };
 
-  turnProxy = {
+  freeturn = {
     enabled = false;
 
-    freeturn = {
-      port = 32001;
-      obfKey = "OBF_KEY";
-    };
-    srtp.port = 32002;
+    port = 32001;
+    obfKey = "OBF_KEY";
 
     wireguard = {
       port = 51820;

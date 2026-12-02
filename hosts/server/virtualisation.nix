@@ -7,7 +7,7 @@ let
   inbound = "-i ${iface} -m conntrack ! --ctstate ESTABLISHED,RELATED";
   splitAddresses = network ? egressAddress && network.egressAddress != network.address;
   turnPorts = lib.concatMapStringsSep "," toString ([ 31000 ]
-    ++ lib.optionals (settings.turnProxy.enabled or false) [ settings.turnProxy.freeturn.port settings.turnProxy.srtp.port ]);
+    ++ lib.optional (settings.freeturn.enabled or false) settings.freeturn.port);
   rules = [
     { table = "mangle"; chain = "PREROUTING"; match = "${inbound} -d ${egress} ! -p udp -j DROP"; }
     { table = "mangle"; chain = "PREROUTING"; match = "${inbound} -d ${egress} -p udp -m multiport ! --dports ${turnPorts} -j DROP"; }
@@ -39,6 +39,6 @@ in
     extraFlags = [
       "--write-kubeconfig-mode=600"
       "--flannel-backend=wireguard-native"
-    ] ++ lib.optional settings.turnProxy.enabled "--kubelet-arg=allowed-unsafe-sysctls=net.ipv4.ip_forward";
+    ] ++ lib.optional (settings.freeturn.enabled or false) "--kubelet-arg=allowed-unsafe-sysctls=net.ipv4.ip_forward";
   };
 }

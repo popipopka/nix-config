@@ -1,21 +1,21 @@
 { settings, ... }:
 let
-  cfg = settings.turnProxy;
+  cfg = settings.freeturn;
   backend = "127.0.0.1:${toString cfg.wireguard.port}";
 in
 {
   apiVersion = "apps/v1";
   kind = "Deployment";
   metadata = {
-    name = "turn-proxy";
-    namespace = "turn-proxy";
+    name = "freeturn";
+    namespace = "freeturn";
     annotations."secret.reloader.stakater.com/reload" = "turn-users";
   };
   spec = {
     replicas = 1;
-    selector.matchLabels.app = "turn-proxy";
+    selector.matchLabels.app = "freeturn";
     template = {
-      metadata.labels.app = "turn-proxy";
+      metadata.labels.app = "freeturn";
       spec = {
         securityContext.sysctls = [ { name = "net.ipv4.ip_forward"; value = "1"; } ];
         initContainers = [
@@ -30,7 +30,7 @@ in
             args = [ ''
               umask 077
               printf '%s\n' "$WIREGUARD_PRIVATE_KEY" | grep -Eq '^[A-Za-z0-9+/]{43}=$' || {
-                echo 'Invalid turnProxy.wireguard.privateKey' >&2
+                echo 'Invalid freeturn.wireguard.privateKey' >&2
                 exit 1
               }
               {
@@ -52,17 +52,6 @@ in
               { name = "config"; mountPath = "/config"; }
             ];
           }
-          {
-            name = "fetch-srtp";
-            image = "alpine:3.23";
-            command = [ "/bin/sh" "-ec" ];
-            args = [ ''
-              wget -qO /bin-cache/server https://github.com/Moroka8/vk-turn-proxy/releases/download/v1.10.1/server-linux-amd64
-              printf '%s\n' '86f650b7222dc8143e5e984469fd51f13bbf9f580e4a5cfc3eff3e9f3fc05c60  /bin-cache/server' | sha256sum -c -
-              chmod 755 /bin-cache/server
-            '' ];
-            volumeMounts = [ { name = "srtp"; mountPath = "/bin-cache"; } ];
-          }
         ];
         containers = [
           {
@@ -73,15 +62,8 @@ in
               { name = "LISTEN_ADDR"; value = "0.0.0.0:56000"; }
               { name = "MODE"; value = "udp"; }
               { name = "OBF_PROFILE"; value = "rtpopus3"; }
-              { name = "OBF_KEY"; value = cfg.freeturn.obfKey; }
+              { name = "OBF_KEY"; value = cfg.obfKey; }
             ];
-          }
-          {
-            name = "srtp";
-            image = "alpine:3.23";
-            command = [ "/bin-cache/server" ];
-            args = [ "-listen" "0.0.0.0:56001" "-connect" backend "-srtp" ];
-            volumeMounts = [ { name = "srtp"; mountPath = "/bin-cache"; readOnly = true; } ];
           }
           {
             name = "wireguard";
@@ -103,7 +85,6 @@ in
         volumes = [
           { name = "users"; secret.secretName = "turn-users"; }
           { name = "config"; emptyDir.medium = "Memory"; }
-          { name = "srtp"; emptyDir = {}; }
         ];
       };
     };
