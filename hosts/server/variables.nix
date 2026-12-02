@@ -43,11 +43,30 @@
       };
     };
 
-    bitwarden = {
-      accessToken = "ACCESS_TOKEN";
-      organizationId = "ORG_ID";
-      usersSecretId = "SECRET_ID";
+    bitwarden.usersSecretId = "SECRET_ID";
+  };
+
+  bitwarden = {
+    accessToken = "ACCESS_TOKEN";
+    organizationId = "ORG_ID";
+  };
+
+  turnProxy = {
+    enabled = false;
+
+    freeturn = {
+      port = 32001;
+      obfKey = "OBF_KEY";
     };
+    srtp.port = 32002;
+
+    wireguard = {
+      port = 51820;
+      address = "10.77.0.1/24";
+      privateKey = "WIREGUARD_PRIVATE_KEY";
+    };
+
+    bitwarden.usersSecretId = "TURN_USERS_SECRET_ID";
   };
 
   vkTurnProxy = {

@@ -6,10 +6,12 @@ let
   egress = lib.escapeShellArg (network.egressAddress or network.address);
   inbound = "-i ${iface} -m conntrack ! --ctstate ESTABLISHED,RELATED";
   splitAddresses = network ? egressAddress && network.egressAddress != network.address;
+  turnPorts = lib.concatMapStringsSep "," toString ([ 31000 ]
+    ++ lib.optionals (settings.turnProxy.enabled or false) [ settings.turnProxy.freeturn.port settings.turnProxy.srtp.port ]);
   rules = [
     { table = "mangle"; chain = "PREROUTING"; match = "${inbound} -d ${egress} ! -p udp -j DROP"; }
-    { table = "mangle"; chain = "PREROUTING"; match = "${inbound} -d ${egress} -p udp ! --dport 31000 -j DROP"; }
-    { table = "mangle"; chain = "PREROUTING"; match = "${inbound} -d ${ingress} -p udp --dport 31000 -j DROP"; }
+    { table = "mangle"; chain = "PREROUTING"; match = "${inbound} -d ${egress} -p udp -m multiport ! --dports ${turnPorts} -j DROP"; }
+    { table = "mangle"; chain = "PREROUTING"; match = "${inbound} -d ${ingress} -p udp -m multiport --dports ${turnPorts} -j DROP"; }
     { table = "nat"; chain = "POSTROUTING"; match = "-o ${iface} -s 10.42.0.0/16 -j SNAT --to-source ${egress}"; }
   ];
 in
@@ -37,6 +39,6 @@ in
     extraFlags = [
       "--write-kubeconfig-mode=600"
       "--flannel-backend=wireguard-native"
-    ];
+    ] ++ lib.optional settings.turnProxy.enabled "--kubelet-arg=allowed-unsafe-sysctls=net.ipv4.ip_forward";
   };
 }

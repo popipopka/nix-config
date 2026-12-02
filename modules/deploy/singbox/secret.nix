@@ -8,7 +8,7 @@
     namespace = "singbox";
   };
   type = "Opaque";
-  stringData.token = settings.singbox.bitwarden.accessToken;
+  stringData.token = settings.bitwarden.accessToken;
 }
 
 {
@@ -19,7 +19,7 @@
     namespace = "singbox";
   };
   spec = {
-    organizationId = settings.singbox.bitwarden.organizationId;
+    organizationId = settings.bitwarden.organizationId;
     secretName = "singbox-users";
     authToken = {
       secretName = "bitwarden-sm-auth";
