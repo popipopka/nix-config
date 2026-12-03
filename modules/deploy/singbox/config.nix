@@ -61,21 +61,6 @@
             };
           }
         ] else [])
-        ++ (if settings.singbox.proxy.hy2Turn.enabled then [
-          {
-            type = "hysteria2";
-            tag = "vk-turn-in";
-            listen = "::";
-            listen_port = settings.singbox.proxy.hy2Turn.port;
-            tls = {
-              enabled = true;
-              server_name = settings.singbox.domain;
-              certificate_path = "/etc/sing-box/tls.crt";
-              key_path = "/etc/sing-box/tls.key";
-            };
-            masquerade = "https://azbyka.ru/";
-          }
-        ] else [])
         ++ (if settings.singbox.proxy.tunnelVlessWs.enabled or false then [
           {
             type = "cloudflared";

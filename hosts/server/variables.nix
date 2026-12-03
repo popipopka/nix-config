@@ -25,10 +25,6 @@
         port = 33000;
         token = "CLOUDFLARED_TOKEN";
       };
-      hy2Turn = {
-        enabled = false;
-        port = 32000;
-      };
       naive = {
         enabled = false;
         port = 31001;
@@ -54,7 +50,7 @@
   freeturn = {
     enabled = false;
 
-    port = 32001;
+    port = 32000;
     obfKey = "OBF_KEY";
 
     wireguard = {
@@ -64,11 +60,6 @@
     };
 
     bitwarden.usersSecretId = "TURN_USERS_SECRET_ID";
-  };
-
-  vkTurnProxy = {
-    enabled = false;
-    obfKey = "OBF_KEY";
   };
 
   vaultwarden = {

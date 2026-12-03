@@ -38,23 +38,3 @@ in
     inherit ports;
   };
 }
-++ lib.optional proxy.hy2Turn.enabled {
-  apiVersion = "v1";
-  kind = "Service";
-  metadata = {
-    name = "singbox-vk-turn";
-    namespace = "singbox";
-  };
-  spec = {
-    type = "ClusterIP";
-    selector.app = "singbox";
-    ports = [
-      {
-        name = "hysteria2-vk-turn";
-        protocol = "UDP";
-        port = proxy.hy2Turn.port;
-        targetPort = proxy.hy2Turn.port;
-      }
-    ];
-  };
-}
