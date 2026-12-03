@@ -56,7 +56,7 @@ in
         containers = [
           {
             name = "freeturn";
-            image = "ghcr.io/hackdiaz-dev/free-turn-proxy@sha256:0949d7d991313812ce6e1579f9f520ea30ec26cd7348e8701d16ef879bbd9f00";
+            image = "ghcr.io/hackdiaz-dev/free-turn-proxy:latest";
             env = [
               { name = "CONNECT_ADDR"; value = backend; }
               { name = "LISTEN_ADDR"; value = "0.0.0.0:56000"; }
