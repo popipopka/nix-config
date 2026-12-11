@@ -15,10 +15,10 @@
           image = "ghcr.io/n24q02m/telegram:latest";
           readinessProbe.httpGet = { path = "/health"; port = 8080; };
           volumeMounts = [
-            { name = "state"; mountPath = "/home/appuser/.telegram"; }
+            { name = "state"; mountPath = "/home/appuser/.n24q02m/telegram"; }
             {
               name = "config";
-              mountPath = "/home/appuser/.telegram/config.toml";
+              mountPath = "/home/appuser/.n24q02m/telegram/config.toml";
               subPath = "config.toml";
               readOnly = true;
             }
