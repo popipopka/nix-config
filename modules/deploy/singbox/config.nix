@@ -61,13 +61,15 @@
             };
           }
         ] else [])
-        ++ (if settings.singbox.proxy.tunnelVlessWs.enabled or false then [
+        ++ (if settings.singbox.proxy.cloudflare.enabled or false then [
           {
             type = "cloudflared";
             tag = "tunnel-cloudflared-in";
-            token = assert settings.singbox.proxy.tunnelVlessWs.token != "";
-              settings.singbox.proxy.tunnelVlessWs.token;
+            token = assert settings.singbox.proxy.cloudflare.token != "";
+              settings.singbox.proxy.cloudflare.token;
           }
+        ] else [])
+        ++ (if settings.singbox.proxy.tunnelVlessWs.enabled or false then [
           {
             type = "vless";
             tag = "tunnel-vless-ws-in";

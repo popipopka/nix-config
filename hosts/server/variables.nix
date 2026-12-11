@@ -20,10 +20,13 @@
     domain = "DOMAIN_NAME";
 
     proxy = {
+      cloudflare = {
+        enabled = false;
+        token = "CLOUDFLARED_TOKEN";
+      };
       tunnelVlessWs = {
         enabled = false;
         port = 33000;
-        token = "CLOUDFLARED_TOKEN";
       };
       naive = {
         enabled = false;
@@ -60,6 +63,11 @@
     };
 
     bitwarden.usersSecretId = "TURN_USERS_SECRET_ID";
+  };
+
+  telegramMcp = {
+    enabled = false;
+    bitwarden.configSecretId = "TELEGRAM_MCP_CONFIG_SECRET_ID";
   };
 
   vaultwarden = {
