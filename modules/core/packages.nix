@@ -16,6 +16,9 @@
       plantuml
 
       ripgrep
+
+      gh
+      glab
     ];
 
     shells = with pkgs; [
