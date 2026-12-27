@@ -11,10 +11,13 @@
       cleanup = "none";
     };
 
-    taps = [];
+    taps = [
+      "lightpanda-io/browser"
+    ];
     brews = [
       "node"
       "dive"
+      "lightpanda-io/browser/lightpanda"
     ];
     casks = [
       "iterm2"

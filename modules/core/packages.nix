@@ -13,7 +13,7 @@
       pandoc  # Docs converter
       typst   # PDF engine for pandoc
       poppler-utils # PDF utils
-      plantuml
+      mermaid-cli # Diagrams utils
 
       ripgrep
 
